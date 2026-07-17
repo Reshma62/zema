@@ -1,0 +1,23 @@
+{
+  "name": "zema-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zema — modern luxury jewelry landing page (React 19 + React Router 7 + Tailwind CSS 4 + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router": "^7.6.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.10",
+    "vite": "^6.3.5"
+  }
+}

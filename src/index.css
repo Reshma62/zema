@@ -1,0 +1,72 @@
+/* ================================================================
+   Zema — global styles (Tailwind CSS v4)
+   Theme tokens are declared here with @theme (no tailwind.config).
+   ================================================================ */
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-cream: #fbf8f2;   /* page background            */
+  --color-sand: #f2ece1;    /* soft section background    */
+  --color-linen: #e9e1d2;   /* cards / borders            */
+  --color-gold: #a6794e;    /* primary accent             */
+  --color-gold-dark: #8a6239;
+  --color-ink: #262220;     /* headings / body text       */
+  --color-stone: #756d63;   /* muted text                 */
+
+  /* Typography */
+  --font-display: "Marcellus", Georgia, serif;
+  --font-body: "Jost", "Segoe UI", sans-serif;
+}
+
+/* Fluid root font size — every rem-based Tailwind value scales
+   smoothly between small and large viewports. */
+html {
+  font-size: clamp(16px, 1.041vw, 20px) !important;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-body antialiased;
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  /* Page-width wrapper with fluid side padding */
+    /* Section vertical rhythm */
+  .section {
+    @apply py-[clamp(2.5rem,6vw,4.5rem)] px-[1.5rem] md:px-[6rem];
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[1536px] ;
+  }
+
+
+
+  /* Small uppercase kicker above headings */
+  .kicker {
+    @apply text-[0.75rem] tracking-[0.35em] uppercase text-gold;
+  }
+
+  /* Display heading */
+  .heading {
+    @apply font-display text-[2.25rem] leading-tight text-ink;
+  }
+
+  /* Primary outline button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-ink/60
+           px-[clamp(1.25rem,2.5vw,2rem)] py-[clamp(0.55rem,1vw,0.8rem)]
+           text-[0.75rem] tracking-[0.25em] uppercase
+           transition-colors duration-300 hover:bg-ink hover:text-cream;
+  }
+
+  .btn-light {
+    @apply border-cream text-cream hover:bg-cream hover:text-ink;
+  }
+
+  .btn-solid {
+    @apply border-gold bg-gold text-cream hover:bg-gold-dark hover:border-gold-dark hover:text-cream;
+  }
+}
